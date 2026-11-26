@@ -46,30 +46,22 @@ void S_Animation(void)
     {
         case PlayerStateIdle:
         {
-            W->Animations[PID].AnimationID = SamuraiIdle;
-            W->Animations[PID].FramesInAnimation = FrameCountSamuraiIdle;
-            W->Animations[PID].Duration = FrameDurationSamuraiIdle;
+            W->Animations[PID].ID = SamuraiIdle;
             break;
         }
         case PlayerStateRunning:
         {
-            W->Animations[PID].AnimationID = SamuraiRun;
-            W->Animations[PID].FramesInAnimation = FrameCountSamuraiRun;
-            W->Animations[PID].Duration = FrameDurationSamuraiRun;
+            W->Animations[PID].ID = SamuraiRun;
             break;
         }
         case PlayerStateJumping:
         {
-            W->Animations[PID].AnimationID = SamuraiJump;
-            W->Animations[PID].FramesInAnimation = FrameCountSamuraiJump;
-            W->Animations[PID].Duration = FrameDurationSamuraiJump;
+            W->Animations[PID].ID = SamuraiJump;
             break;
         }
         case PlayerStateAttacking:
         {
-            W->Animations[PID].AnimationID = SamuraiAttack1;
-            W->Animations[PID].FramesInAnimation = FrameCountSamuraiAttack1;
-            W->Animations[PID].Duration = FrameDurationSamuraiAttack1;
+            W->Animations[PID].ID = SamuraiAttack1;
             break;
         }
         default:
@@ -85,10 +77,10 @@ void S_Animation(void)
         Enforce(ID < MaxEntityCount, "Invalid ID inside S_Animation()");
         Animation* A = &CurrentGame.GameWorld.Animations[ID];
 
-        if (A->FramesPassed >= A->Duration)
+        if (A->FramesPassed >= CurrentGame.AnimationArray[A->ID].FrameDuration)
         {
-            uint16_t* Frame = &A->CurrentFrameInAnimation;
-            *Frame = (*Frame + 1) % A->FramesInAnimation;
+            uint16_t* Frame = &A->CurrentFrame;
+            *Frame = (*Frame + 1) % CurrentGame.AnimationArray[A->ID].FrameCount;
             A->FramesPassed = 0;
         }
 
@@ -444,10 +436,12 @@ void S_Attack(void)
     uint16_t* State = &CurrentGame.GamePlayer.State;
 
     World* W = &CurrentGame.GameWorld;
+    uint16_t AnimationID = W->Animations[PID].ID;
+    uint16_t FrameCount = CurrentGame.AnimationArray[AnimationID].FrameCount;
 
     // Hacky but gets the job done for now
     if (*State == PlayerStateAttacking
-        && (W->Animations[PID].CurrentFrameInAnimation + 1 >= W->Animations[PID].FramesInAnimation))
+        && (W->Animations[PID].CurrentFrame + 1 >= FrameCount))
     {
         if (UserInput.Left == UserInput.Right) { *State = PlayerStateRunning; }
         else { *State = PlayerStateIdle; }

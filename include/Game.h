@@ -6,7 +6,7 @@
 
 #define LevelPath "../levels/"
 #define AssetPath "../assets/"
-#define EditorMode 1
+#define EditorMode 0
 
 typedef enum {
     WindowWidth = 1280,
@@ -56,7 +56,7 @@ typedef struct {
 
 typedef struct {
     Texture TextureArray[TextureCount];
-    Texture AnimationArray[AnimationCount];
+    AnimationMetadata AnimationArray[AnimationCount];
     World GameWorld;
     Arena GameArena;
     uint64_t GameFrame;
@@ -69,7 +69,6 @@ extern Game CurrentGame;
 void GameInit(void);
 void PlayerInit(void);
 void LogMemoryUsed(void);
-void LoadAssets(void);
 void GameInput(void);
 void GameUpdate(void);
 void GameRender(void);
