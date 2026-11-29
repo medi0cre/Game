@@ -56,7 +56,7 @@ typedef struct {
 
 typedef struct {
     Texture TextureArray[TextureCount];
-    AnimationMetadata AnimationArray[AnimationCount];
+    AnimationMetadata AnimationMDArray[AnimationCount];
     World GameWorld;
     Arena GameArena;
     uint64_t GameFrame;

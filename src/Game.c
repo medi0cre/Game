@@ -94,7 +94,7 @@ void GameRender(void)
 
         // Assume that all animation frames are square
         Animation A = W->Animations[ID];
-        AnimationMetadata MD = CurrentGame.AnimationArray[A.ID];
+        AnimationMetadata MD = CurrentGame.AnimationMDArray[A.ID];
 
         uint16_t FrameWidth = MD.SpriteSheet.height;
         Rectangle AlphaBorder = MD.DrawRegion[A.CurrentFrame];
@@ -304,7 +304,7 @@ void LoadLevel(const char* File)
                 };
 
                 // Take the first animation frame size as the hitbox size
-                AnimationMetadata MD = CurrentGame.AnimationArray[AnimationID];
+                AnimationMetadata MD = CurrentGame.AnimationMDArray[AnimationID];
                 Rectangle FirstFrame = MD.DrawRegion[0];
 
                 W->CollisionBoxes[Enemy] = (CollisionBox) {
@@ -421,7 +421,7 @@ void PlayerInit(void)
     };
 
     float Scale = W->Spatials[PID].Scale;
-    Rectangle FirstFrame = CurrentGame.AnimationArray[SamuraiIdle].DrawRegion[0];
+    Rectangle FirstFrame = CurrentGame.AnimationMDArray[SamuraiIdle].DrawRegion[0];
 
     W->CollisionBoxes[PID] = (CollisionBox) {
         .Width = FirstFrame.width * Scale,

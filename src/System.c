@@ -77,10 +77,10 @@ void S_Animation(void)
         Enforce(ID < MaxEntityCount, "Invalid ID inside S_Animation()");
         Animation* A = &CurrentGame.GameWorld.Animations[ID];
 
-        if (A->FramesPassed >= CurrentGame.AnimationArray[A->ID].FrameDuration)
+        if (A->FramesPassed >= CurrentGame.AnimationMDArray[A->ID].FrameDuration)
         {
             uint16_t* Frame = &A->CurrentFrame;
-            *Frame = (*Frame + 1) % CurrentGame.AnimationArray[A->ID].FrameCount;
+            *Frame = (*Frame + 1) % CurrentGame.AnimationMDArray[A->ID].FrameCount;
             A->FramesPassed = 0;
         }
 
@@ -437,7 +437,7 @@ void S_Attack(void)
 
     World* W = &CurrentGame.GameWorld;
     uint16_t AnimationID = W->Animations[PID].ID;
-    uint16_t FrameCount = CurrentGame.AnimationArray[AnimationID].FrameCount;
+    uint16_t FrameCount = CurrentGame.AnimationMDArray[AnimationID].FrameCount;
 
     // Hacky but gets the job done for now
     if (*State == PlayerStateAttacking

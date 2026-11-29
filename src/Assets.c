@@ -9,7 +9,7 @@ void LoadAnimationMetadata(const char* Name, AnimationIndex ID, uint16_t Duratio
     Image I = LoadImage(Name);
     Enforce(IsImageValid(I), "Failed to load image for animation");
 
-    AnimationMetadata* MD = &CurrentGame.AnimationArray[ID];
+    AnimationMetadata* MD = &CurrentGame.AnimationMDArray[ID];
 
     *MD = (AnimationMetadata) {
         .SpriteSheet = LoadTextureFromImage(I),

@@ -4,10 +4,12 @@
 #include <raylib.h>
 
 typedef struct {
+    char* LevelFile;
+    uint16_t* NewEntities;
+
+    float Scroll;
     uint16_t SelectedTexture;
     uint16_t LastNewEntity;
-    uint16_t* NewEntities;
-    char* LevelFile;
 } LevelEditor;
 
 void LevelEditorInit(void);
