@@ -12,7 +12,7 @@ typedef enum {
     WindowWidth = 1280,
     WindowHeight = 720,
     MaxLineSize = 1024,
-    ArenaSize = 33554432, // 32 Megabytes
+    ArenaSize = 33554432, // 32 megabytes
     MaxEntityCount = 10000,
     FPS = 60
 } GameConfig;
@@ -27,7 +27,7 @@ typedef enum {
 typedef enum {
     Fighter = 0,
     Samurai = 1,
-    Shinobi = 2
+    Hunter = 2
 } PlayerCharacter;
 
 typedef enum {
@@ -51,7 +51,6 @@ typedef struct {
     uint16_t State;
     uint16_t Speed;
     uint16_t Character;
-    bool CanAttack;
 } Player;
 
 typedef struct {
@@ -73,3 +72,4 @@ void GameInput(void);
 void GameUpdate(void);
 void GameRender(void);
 void LoadLevel(const char* File);
+void SwitchCharacter(void);

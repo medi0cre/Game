@@ -37,6 +37,7 @@ void S_Animation(void)
 {
     World* W = &CurrentGame.GameWorld;
     uint16_t PID = CurrentGame.GamePlayer.ID;
+    uint16_t Character = CurrentGame.GamePlayer.Character;
 
     Enforce(W->TempAnimationArray
         && W->LastAnimation < MaxEntityCount
@@ -44,31 +45,59 @@ void S_Animation(void)
 
     switch (CurrentGame.GamePlayer.State)
     {
-        case PlayerStateIdle:
+    case PlayerStateIdle:
+    {
+        switch (Character)
         {
-            W->Animations[PID].ID = SamuraiIdle;
-            break;
+        case Samurai: { W->Animations[PID].ID = SamuraiIdle; break; }
+        case Hunter: { W->Animations[PID].ID = HunterIdle; break; }
+        case Fighter: { W->Animations[PID].ID = FighterIdle; break; }
+        default: { Enforce(false, "Invalid character in animation system"); return; }
         }
-        case PlayerStateRunning:
+
+        break;
+    }
+    case PlayerStateRunning:
+    {
+        switch (Character)
         {
-            W->Animations[PID].ID = SamuraiRun;
-            break;
+        case Samurai: { W->Animations[PID].ID = SamuraiRun; break; }
+        case Hunter: { W->Animations[PID].ID = HunterRun; break; }
+        case Fighter: { W->Animations[PID].ID = FighterRun; break; }
+        default: { Enforce(false, "Invalid character in animation system"); return; }
         }
-        case PlayerStateJumping:
+
+        break;
+    }
+    case PlayerStateJumping:
+    {
+        switch (Character)
         {
-            W->Animations[PID].ID = SamuraiJump;
-            break;
+        case Samurai: { W->Animations[PID].ID = SamuraiJump; break; }
+        case Hunter: { W->Animations[PID].ID = HunterJump; break; }
+        case Fighter: { W->Animations[PID].ID = FighterJump; break; }
+        default: { Enforce(false, "Invalid character in animation system"); return; }
         }
-        case PlayerStateAttacking:
+
+        break;
+    }
+    case PlayerStateAttacking:
+    {
+        switch (Character)
         {
-            W->Animations[PID].ID = SamuraiAttack1;
-            break;
+        case Samurai: { W->Animations[PID].ID = SamuraiAttack1; break; }
+        case Hunter: { W->Animations[PID].ID = HunterAttack1; break; }
+        case Fighter: { W->Animations[PID].ID = FighterAttack1; break; }
+        default: { Enforce(false, "Invalid character in animation system"); return; }
         }
-        default:
-        {
-            Enforce(false, "Impossible player state encountered");
-            return;
-        }
+
+        break;
+    }
+    default:
+    {
+        Enforce(false, "Impossible player state encountered");
+        return;
+    }
     }
 
     for (uint16_t i = 0; i < W->LastAnimation; i++)
@@ -448,17 +477,9 @@ void S_Attack(void)
     }
 
     if (UserInput.Z
-        && CurrentGame.GamePlayer.CanAttack
-        && (*State == PlayerStateIdle || *State == PlayerStateRunning))
+        && (*State != PlayerStateAttacking || *State == PlayerStateJumping))
     {
         *State = PlayerStateAttacking;
-        CurrentGame.GamePlayer.CanAttack = false;
-    }
-
-    if (!UserInput.Z
-        && (*State == PlayerStateIdle || *State == PlayerStateRunning))
-    {
-        CurrentGame.GamePlayer.CanAttack = true;
     }
 }
 

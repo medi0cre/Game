@@ -37,6 +37,13 @@ void GameUpdate(void)
     uint16_t PreviousState = CurrentGame.GamePlayer.State;
     uint16_t* State = &CurrentGame.GamePlayer.State;
 
+    if (CurrentGame.GamePlayer.UserInput.C
+        && (*State == PlayerStateIdle
+        || *State == PlayerStateRunning))
+    {
+        SwitchCharacter();
+    }
+
     S_Gravity(LastGravity);
     S_MovementX();
     S_CollisionX(LastTile, LastEnemy);
@@ -453,9 +460,9 @@ void PlayerInit(void)
 void GameInput(void)
 {
     CurrentGame.GamePlayer.UserInput = (Input) {
-        .Z = IsKeyDown(KEY_Z),
-        .X = IsKeyDown(KEY_X),
-        .C = IsKeyDown(KEY_C),
+        .Z = IsKeyPressed(KEY_Z),
+        .X = IsKeyPressed(KEY_X),
+        .C = IsKeyPressed(KEY_C),
         .Up = IsKeyDown(KEY_UP),
         .Down = IsKeyDown(KEY_DOWN),
         .Left = IsKeyDown(KEY_LEFT),
@@ -471,3 +478,39 @@ void LogMemoryUsed(void)
     TraceLog(LOG_INFO, "Memory used: %zu out of %zu, %.2f %", Used, A->Size, Percentage);
 }
 
+void SwitchCharacter(void)
+{
+    uint16_t PID = CurrentGame.GamePlayer.ID;
+    uint16_t State = CurrentGame.GamePlayer.State;
+    Animation* A = &CurrentGame.GameWorld.Animations[PID];
+
+    A->CurrentFrame = 0;
+    A->FramesPassed = 0;
+
+    switch (CurrentGame.GamePlayer.Character)
+    {
+    case Samurai:
+    {
+        A->ID = State == PlayerStateIdle ? HunterIdle : HunterRun;
+        CurrentGame.GamePlayer.Character = Hunter;
+        break;
+    }
+    case Hunter:
+    {
+        A->ID = State == PlayerStateIdle ? FighterIdle : FighterRun;
+        CurrentGame.GamePlayer.Character = Fighter;
+        break;
+    }
+    case Fighter:
+    {
+        A->ID = State == PlayerStateIdle ? SamuraiIdle : SamuraiRun;
+        CurrentGame.GamePlayer.Character = Samurai;
+        break;
+    }
+    default:
+    {
+        Enforce(false, "Invalid character detected");
+        break;
+    }
+    }
+}
