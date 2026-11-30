@@ -6,13 +6,13 @@
 
 #define LevelPath "../levels/"
 #define AssetPath "../assets/"
-#define EditorMode 1
+#define EditorMode 0
 
 typedef enum {
     WindowWidth = 1280,
     WindowHeight = 720,
     MaxLineSize = 1024,
-    ArenaSize = 33554432, // 32 Megabytes
+    ArenaSize = 33554432, // 32 megabytes
     MaxEntityCount = 10000,
     FPS = 60
 } GameConfig;
@@ -27,7 +27,7 @@ typedef enum {
 typedef enum {
     Fighter = 0,
     Samurai = 1,
-    Shinobi = 2
+    Hunter = 2
 } PlayerCharacter;
 
 typedef enum {
@@ -51,12 +51,11 @@ typedef struct {
     uint16_t State;
     uint16_t Speed;
     uint16_t Character;
-    bool CanAttack;
 } Player;
 
 typedef struct {
     Texture TextureArray[TextureCount];
-    Texture AnimationArray[AnimationCount];
+    AnimationMetadata AnimationMDArray[AnimationCount];
     World GameWorld;
     Arena GameArena;
     uint64_t GameFrame;
@@ -69,8 +68,8 @@ extern Game CurrentGame;
 void GameInit(void);
 void PlayerInit(void);
 void LogMemoryUsed(void);
-void LoadAssets(void);
 void GameInput(void);
 void GameUpdate(void);
 void GameRender(void);
 void LoadLevel(const char* File);
+void SwitchCharacter(void);

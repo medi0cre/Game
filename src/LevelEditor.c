@@ -32,7 +32,6 @@ typedef enum {
 } UIConfig;
 
 static LevelEditor Editor = { 0 };
-static float UIScroll = 0.0f;
 
 static const Rectangle UI = {
     .x = 10.0f,
@@ -64,21 +63,21 @@ void UpdateAssetPicker(void)
     if (CheckCollisionPointRec(ScreenMouse, UI))
     {
         float Wheel = GetMouseWheelMove();
-        UIScroll -= Wheel * UICellSize * 2.0f;
+        Editor.Scroll -= Wheel * UICellSize * 2.0f;
     }
 
     Enforce(UIRowCount < 10000, "TotalRows overflow");
 
     float MaxScroll = fmaxf(0.0f, UIRowCount * UICellSize - Grid.height);
 
-    UIScroll = UIScroll > 0.0f ? UIScroll : 0.0f;
-    UIScroll = UIScroll < MaxScroll ? UIScroll : MaxScroll;
+    Editor.Scroll = Editor.Scroll > 0.0f ? Editor.Scroll : 0.0f;
+    Editor.Scroll = Editor.Scroll < MaxScroll ? Editor.Scroll : MaxScroll;
 
     if (!CheckCollisionPointRec(ScreenMouse, Grid)) { return; }
     if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) { return; }
 
     uint16_t Column = (ScreenMouse.x - Grid.x) / UICellSize;
-    uint16_t Row = (ScreenMouse.y - Grid.y + UIScroll) / UICellSize;
+    uint16_t Row = (ScreenMouse.y - Grid.y + Editor.Scroll) / UICellSize;
 
     Enforce(
         Column < 10000
@@ -111,7 +110,7 @@ void RenderAssetPicker(void)
 
         Rectangle Cell = {
             .x = Grid.x + Column * UICellSize,
-            .y = Grid.y + Row * UICellSize - UIScroll,
+            .y = Grid.y + Row * UICellSize - Editor.Scroll,
             .width = UICellSize - 4.0f,
             .height = UICellSize - 4.0f
         };

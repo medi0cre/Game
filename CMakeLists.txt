@@ -9,6 +9,7 @@ add_executable(Game
     src/main.c
     src/Game.c
     src/Arena.c
+    src/Assets.c
     src/System.c
     src/Entity.c
     src/Utils.c
