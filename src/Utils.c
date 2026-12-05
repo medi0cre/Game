@@ -62,3 +62,28 @@ void PrintAnimationLoad(const char* FileName)
 
     fclose(File);
 }
+
+void PrintDebugString(const char* FileName)
+{
+    FILE* File = fopen(FileName, "r");
+    Enforce(File, "Failed to open file");
+
+    const int MaxLength = 1024;
+    char Line[MaxLength];
+
+    printf("printf(\n");
+
+    while (fgets(Line, MaxLength, File))
+    {
+        int Index = 0;
+
+        while (Line[Index] != '\r'
+            && Line[Index] != '\n') { Index++; }
+
+        printf("    \"%.*s\\n\"\n", Index, Line);
+    }
+
+    printf(");\n");
+
+    fclose(File);
+}

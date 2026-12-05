@@ -50,12 +50,14 @@ void GameUpdate(void)
     S_MovementY(LastEnemy);
     S_CollisionY(LastTile, LastEnemy);
     S_Attack();
+    S_Parry();
     S_Camera();
 
     if (*State != PreviousState)
     {
         uint16_t PID = CurrentGame.GamePlayer.ID;
         W->Animations[PID].CurrentFrame = 0;
+        W->Animations[PID].FramesPassed = 0;
     }
 
     S_Animation();

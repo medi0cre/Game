@@ -9,3 +9,4 @@ void S_Camera(void);
 void S_Animation(void);
 void S_Gravity(uint16_t LastGravity);
 void S_Attack(void);
+void S_Parry(void);

@@ -70,7 +70,7 @@ void LoadAssets(void)
     LoadAnimationMetadata(AssetPath "animations/fighter/Idle.png", FighterIdle, 12);
     LoadAnimationMetadata(AssetPath "animations/fighter/Jump.png", FighterJump, 8);
     LoadAnimationMetadata(AssetPath "animations/fighter/Run.png", FighterRun, 5);
-    LoadAnimationMetadata(AssetPath "animations/fighter/Shield.png", FighterShield, 4);
+    LoadAnimationMetadata(AssetPath "animations/fighter/Shield.png", FighterShield, 6);
     LoadAnimationMetadata(AssetPath "animations/fighter/Walk.png", FighterWalk, 5);
     LoadAnimationMetadata(AssetPath "animations/misc/Chest.png", Chest, 20);
     LoadAnimationMetadata(AssetPath "animations/misc/Coin.png", Coin, 20);
@@ -84,7 +84,7 @@ void LoadAssets(void)
     LoadAnimationMetadata(AssetPath "animations/samurai/Idle.png", SamuraiIdle, 12);
     LoadAnimationMetadata(AssetPath "animations/samurai/Jump.png", SamuraiJump, 8);
     LoadAnimationMetadata(AssetPath "animations/samurai/Run.png", SamuraiRun, 5);
-    LoadAnimationMetadata(AssetPath "animations/samurai/Shield.png", SamuraiShield, 4);
+    LoadAnimationMetadata(AssetPath "animations/samurai/Shield.png", SamuraiShield, 6);
     LoadAnimationMetadata(AssetPath "animations/samurai/Walk.png", SamuraiWalk, 5);
     LoadAnimationMetadata(AssetPath "animations/hunter/Attack_1.png", HunterAttack1, 5);
     LoadAnimationMetadata(AssetPath "animations/hunter/Attack_2.png", HunterAttack2, 20);
@@ -94,7 +94,7 @@ void LoadAssets(void)
     LoadAnimationMetadata(AssetPath "animations/hunter/Idle.png", HunterIdle, 12);
     LoadAnimationMetadata(AssetPath "animations/hunter/Jump.png", HunterJump, 8);
     LoadAnimationMetadata(AssetPath "animations/hunter/Run.png", HunterRun, 5);
-    LoadAnimationMetadata(AssetPath "animations/hunter/Shield.png", HunterShield, 4);
+    LoadAnimationMetadata(AssetPath "animations/hunter/Shield.png", HunterShield, 3);
     LoadAnimationMetadata(AssetPath "animations/hunter/Walk.png", HunterWalk, 5);
 
     // Load Textures

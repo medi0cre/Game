@@ -21,7 +21,8 @@ typedef enum {
     PlayerStateIdle = 0,
     PlayerStateRunning = 1,
     PlayerStateJumping = 2,
-    PlayerStateAttacking = 3
+    PlayerStateAttacking = 3,
+    PlayerStateParrying
 } PlayerState;
 
 typedef enum {

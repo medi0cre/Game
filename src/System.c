@@ -93,6 +93,18 @@ void S_Animation(void)
 
         break;
     }
+    case PlayerStateParrying:
+    {
+        switch (Character)
+        {
+        case Samurai: { W->Animations[PID].ID = SamuraiShield; break; }
+        case Hunter: { W->Animations[PID].ID = HunterShield; break; }
+        case Fighter: { W->Animations[PID].ID = FighterShield; break; }
+        default: { Enforce(false, "Invalid character in animation system"); return; }
+        }
+
+        break;
+    }
     default:
     {
         Enforce(false, "Impossible player state encountered");
@@ -120,7 +132,7 @@ void S_Animation(void)
 void S_MovementX(void)
 {
     uint16_t* State = &CurrentGame.GamePlayer.State;
-    if (*State == PlayerStateAttacking) { return; }
+    if (*State == PlayerStateAttacking || *State == PlayerStateParrying) { return; }
 
     // For now, only player entity has horizontal movement
     uint16_t PID = CurrentGame.GamePlayer.ID;
@@ -164,7 +176,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         "S_CollisionX: Invalid entity ID");
 
     uint16_t* State = &CurrentGame.GamePlayer.State;
-    if (*State == PlayerStateAttacking) { return; }
+    if (*State == PlayerStateAttacking || *State == PlayerStateParrying) { return; }
 
     uint16_t PID = CurrentGame.GamePlayer.ID;
     World* W = &CurrentGame.GameWorld;
@@ -453,9 +465,36 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
     Input UserInput = CurrentGame.GamePlayer.UserInput;
 
     if (!PlayerStand) { *State = PlayerStateJumping; }
-    else if (*State == PlayerStateAttacking) { return; }
+    else if (*State == PlayerStateAttacking || *State == PlayerStateParrying) { return; }
     else if (UserInput.Left != UserInput.Right) { *State = PlayerStateRunning; }
     else { *State = PlayerStateIdle; }
+}
+
+void S_Parry(void)
+{
+    Input UserInput = CurrentGame.GamePlayer.UserInput;
+    uint16_t PID = CurrentGame.GamePlayer.ID;
+    uint16_t* State = &CurrentGame.GamePlayer.State;
+
+    World* W = &CurrentGame.GameWorld;
+    uint16_t AnimationID = W->Animations[PID].ID;
+    AnimationMetadata MD = CurrentGame.AnimationMDArray[AnimationID];
+
+    // Hacky but gets the job done for now
+    if (*State == PlayerStateParrying
+        && W->Animations[PID].CurrentFrame + 1 >= MD.FrameCount
+        && W->Animations[PID].FramesPassed >= MD.FrameDuration)
+    {
+        if (UserInput.Left != UserInput.Right) { *State = PlayerStateRunning; }
+        else { *State = PlayerStateIdle; }
+    }
+
+    if (UserInput.X
+        && *State != PlayerStateParrying
+        && *State != PlayerStateJumping)
+    {
+        *State = PlayerStateParrying;
+    }
 }
 
 void S_Attack(void)
@@ -466,18 +505,20 @@ void S_Attack(void)
 
     World* W = &CurrentGame.GameWorld;
     uint16_t AnimationID = W->Animations[PID].ID;
-    uint16_t FrameCount = CurrentGame.AnimationMDArray[AnimationID].FrameCount;
+    AnimationMetadata MD = CurrentGame.AnimationMDArray[AnimationID];
 
     // Hacky but gets the job done for now
     if (*State == PlayerStateAttacking
-        && (W->Animations[PID].CurrentFrame + 1 >= FrameCount))
+        && W->Animations[PID].CurrentFrame + 1 >= MD.FrameCount
+        && W->Animations[PID].FramesPassed >= MD.FrameDuration)
     {
-        if (UserInput.Left == UserInput.Right) { *State = PlayerStateRunning; }
+        if (UserInput.Left != UserInput.Right) { *State = PlayerStateRunning; }
         else { *State = PlayerStateIdle; }
     }
 
     if (UserInput.Z
-        && (*State != PlayerStateAttacking || *State == PlayerStateJumping))
+        && *State != PlayerStateAttacking
+        && *State != PlayerStateJumping)
     {
         *State = PlayerStateAttacking;
     }
