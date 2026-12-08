@@ -96,6 +96,12 @@ void LoadAssets(void)
     LoadAnimationMetadata(AssetPath "animations/hunter/Run.png", HunterRun, 5);
     LoadAnimationMetadata(AssetPath "animations/hunter/Shield.png", HunterShield, 3);
     LoadAnimationMetadata(AssetPath "animations/hunter/Walk.png", HunterWalk, 5);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/attack.png", YellowNinjaAttack, 8);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/death.png", YellowNinjaDeath, 8);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/hit.png", YellowNinjaHit, 8);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/idle.png", YellowNinjaIdle, 8);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/walk.png", YellowNinjaWalk, 8);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/whitehit.png", YellowNinjaWhiteHit, 8);
 
     // Load Textures
     CurrentGame.TextureArray[BGFull] = LoadTexture(AssetPath "background/Background.png");

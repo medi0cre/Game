@@ -177,7 +177,13 @@ typedef enum {
     ShadowMove = 42,
     ShadowTeleport1 = 43,
     ShadowTeleport2 = 44,
-    AnimationCount = 45
+    YellowNinjaAttack = 45,
+    YellowNinjaDeath = 46,
+    YellowNinjaHit = 47,
+    YellowNinjaIdle = 48,
+    YellowNinjaWalk = 49,
+    YellowNinjaWhiteHit = 50,
+    AnimationCount = 51
 } AnimationIndex;
 
 typedef struct {
