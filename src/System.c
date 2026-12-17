@@ -215,7 +215,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         // Player hits tile from the left
         else if (*PositionX > W->Movements[PID].PreviousPosition.x)
         {
-            W->Spatials[PID].Position.x -= Overlap.width;
+            *PositionX -= Overlap.width;
             W->Movements[PID].Magnitude.x = 0.0f;
         }
     }
@@ -253,7 +253,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         // Player hits enemy from the left
         else if (*PositionX > W->Movements[PID].PreviousPosition.x)
         {
-            W->Spatials[PID].Position.x -= Overlap.width;
+            *PositionX -= Overlap.width;
             W->Movements[PID].Magnitude.x = 0.0f;
         }
     }
