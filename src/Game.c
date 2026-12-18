@@ -299,17 +299,17 @@ void LoadLevel(const char* File)
 
                 W->Components[Enemy] = CEnemy;
 
-                W->Movements[Enemy] = (Movement) {
-                    .Magnitude = { 0.0f, 0.0f },
-                    .Direction = { 1.0f, 1.0f },
-                    .PreviousPosition = W->Spatials[Enemy].Position
-                };
-
                 float Scale = (float)ScaleNumerator / (float)ScaleDenominator;
 
                 W->Spatials[Enemy] = (Spatial) {
                     .Scale = Scale,
                     .Position = { (float)PositionX, (float)PositionY }
+                };
+
+                W->Movements[Enemy] = (Movement) {
+                    .Magnitude = { 0.0f, 0.0f },
+                    .Direction = { 1.0f, 1.0f },
+                    .PreviousPosition = W->Spatials[Enemy].Position
                 };
 
                 // Take the first animation frame size as the hitbox size
