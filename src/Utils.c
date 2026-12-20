@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <Utils.h>
+#include <Game.h>
 
 void Enforce(bool Condition, const char* Message)
 {
@@ -11,9 +12,9 @@ void Enforce(bool Condition, const char* Message)
     exit(EXIT_FAILURE);
 }
 
-void PrintEnumString(const char* FileName)
+void PrintEnumString(void)
 {
-    FILE* File = fopen(FileName, "r");
+    FILE* File = fopen(AssetPath "template.txt", "rb");
     Enforce(File, "Failed to open file");
 
     const int MaxLength = 1024;
@@ -39,9 +40,9 @@ void PrintEnumString(const char* FileName)
     fclose(File);
 }
 
-void PrintAnimationLoad(const char* FileName)
+void PrintAnimationLoad(void)
 {
-    FILE* File = fopen(FileName, "r");
+    FILE* File = fopen(AssetPath "template.txt", "rb");
     Enforce(File, "Failed to open file");
 
     const int MaxLength = 1024;
@@ -63,9 +64,9 @@ void PrintAnimationLoad(const char* FileName)
     fclose(File);
 }
 
-void PrintDebugString(const char* FileName)
+void PrintDebugString(void)
 {
-    FILE* File = fopen(FileName, "r");
+    FILE* File = fopen(AssetPath "template.txt", "rb");
     Enforce(File, "Failed to open file");
 
     const int MaxLength = 1024;
