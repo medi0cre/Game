@@ -181,6 +181,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
     uint16_t PID = CurrentGame.GamePlayer.ID;
     World* W = &CurrentGame.GameWorld;
     float* PositionX = &W->Spatials[PID].Position.x;
+    float* PPositionX = &W->Movements[PID].PreviousPosition.x;
 
     // Player tile collisions
     for (uint16_t i = 0; i < LastTile; i++)
@@ -209,6 +210,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         if (*PositionX < W->Movements[PID].PreviousPosition.x)
         {
             *PositionX += Overlap.width;
+            *PPositionX = *PositionX;
             W->Movements[PID].Magnitude.x = 0.0f;
         }
 
@@ -216,6 +218,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         else if (*PositionX > W->Movements[PID].PreviousPosition.x)
         {
             *PositionX -= Overlap.width;
+            *PPositionX = *PositionX;
             W->Movements[PID].Magnitude.x = 0.0f;
         }
     }
@@ -247,6 +250,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         if (*PositionX < W->Movements[PID].PreviousPosition.x)
         {
             *PositionX += Overlap.width;
+            *PPositionX = *PositionX;
             W->Movements[PID].Magnitude.x = 0.0f;
         }
 
@@ -254,6 +258,7 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         else if (*PositionX > W->Movements[PID].PreviousPosition.x)
         {
             *PositionX -= Overlap.width;
+            *PPositionX = *PositionX;
             W->Movements[PID].Magnitude.x = 0.0f;
         }
     }
@@ -357,11 +362,14 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
             if (Overlap.width == 0.0f || Overlap.height == 0.0f) { continue; }
 
             float* PositionY = &W->Spatials[EID].Position.y;
+            float* PPositionY = &W->Movements[EID].PreviousPosition.y;
 
             // Enemy hits tile from below
             if (*PositionY < W->Movements[EID].PreviousPosition.y)
             {
                 *PositionY += Overlap.height;
+                *PPositionY = *PositionY;
+
                 W->Movements[EID].Magnitude.y = 0.0f;
                 W->Movements[EID].Direction.y = 1.0f;
             }
@@ -370,6 +378,8 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
             else if (*PositionY > W->Movements[EID].PreviousPosition.y)
             {
                 *PositionY -= Overlap.height;
+                *PPositionY = *PositionY;
+
                 W->Movements[EID].Magnitude.y = 0.0f;
                 W->Movements[EID].Direction.y = 1.0f;
             }
@@ -377,6 +387,7 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
     }
 
     float* PositionY = &W->Spatials[PID].Position.y;
+    float* PPositionY = &W->Movements[PID].PreviousPosition.y;
     bool PlayerStand = false;
 
     // Player tile collisions
@@ -406,6 +417,8 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
         if (*PositionY < W->Movements[PID].PreviousPosition.y)
         {
             *PositionY += Overlap.height;
+            *PPositionY = *PositionY;
+
             W->Movements[PID].Magnitude.y = 0.0f;
             W->Movements[PID].Direction.y = 1.0f;
         }
@@ -414,6 +427,8 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
         else if (*PositionY > W->Movements[PID].PreviousPosition.y)
         {
             *PositionY -= Overlap.height;
+            *PPositionY = *PositionY;
+
             W->Movements[PID].Magnitude.y = 0.0f;
             W->Movements[PID].Direction.y = 1.0f;
             PlayerStand = true;
@@ -447,6 +462,8 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
         if (*PositionY < W->Movements[PID].PreviousPosition.y)
         {
             *PositionY += Overlap.height;
+            *PPositionY = *PositionY;
+
             W->Movements[PID].Magnitude.y = 0.0f;
             W->Movements[PID].Direction.y = 1.0f;
         }
@@ -455,6 +472,8 @@ void S_CollisionY(uint16_t LastTile, uint16_t LastEnemy)
         else if (*PositionY > W->Movements[PID].PreviousPosition.y)
         {
             *PositionY -= Overlap.height;
+            *PPositionY = *PositionY;
+
             W->Movements[PID].Magnitude.y = 0.0f;
             W->Movements[PID].Direction.y = 1.0f;
             PlayerStand = true;
