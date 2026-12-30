@@ -2,9 +2,9 @@
 
 #define ArenaMax 268435456 // 256 Megabytes
 
-bool ArenaInit(Arena* _Arena_, size_t Size)
+bool ArenaInit(Arena* A, size_t Size)
 {
-    if (!_Arena_)
+    if (!A)
     {
         fprintf(stderr, "Null arena cannot be initialized\n");
         return false;
@@ -16,22 +16,22 @@ bool ArenaInit(Arena* _Arena_, size_t Size)
         return false;
     }
 
-    _Arena_->Start = (unsigned char*)calloc(1, Size);
-    if (!_Arena_->Start)
+    A->Start = (unsigned char*)calloc(1, Size);
+    if (!A->Start)
     {
         fprintf(stderr, "Failed to initialize arena\n");
         return false;
     }
 
-    _Arena_->Current = _Arena_->Start;
-    _Arena_->Snapshot = _Arena_->Start;
-    _Arena_->Size = Size;
+    A->Current = A->Start;
+    A->Snapshot = A->Start;
+    A->Size = Size;
     return true;
 }
 
-void* ArenaAlloc(Arena* _Arena_, size_t Size, size_t Alignment)
+void* ArenaAlloc(Arena* A, size_t Size, size_t Alignment)
 {
-    if (!_Arena_ || !_Arena_->Start)
+    if (!A || !A->Start)
     {
         fprintf(stderr, "Null arena\n");
         return NULL;
@@ -43,74 +43,74 @@ void* ArenaAlloc(Arena* _Arena_, size_t Size, size_t Alignment)
         return NULL;
     }
 
-    if (Size > _Arena_->Size)
+    if (Size > A->Size)
     {
         fprintf(stderr, "Requested allocation was too big\n");
         return NULL;
     }
 
     size_t Mask = Alignment - 1;
-    uintptr_t Current = (uintptr_t)_Arena_->Current;
+    uintptr_t Current = (uintptr_t)A->Current;
     unsigned char* AlignedMemory = (unsigned char*) ((Current + Mask) & ~Mask);
 
-    if (AlignedMemory > _Arena_->Start + _Arena_->Size - Size)
+    if (AlignedMemory > A->Start + A->Size - Size)
     {
         fprintf(stderr, "Arena out of memory\n");
         return NULL;
     }
 
-    _Arena_->Current = AlignedMemory + Size;
+    A->Current = AlignedMemory + Size;
     return (void*)AlignedMemory;
 }
 
-bool ArenaSnapshot(Arena* _Arena_)
+bool ArenaSnapshot(Arena* A)
 {
-    if (!_Arena_ || !_Arena_->Start)
+    if (!A || !A->Start)
     {
         fprintf(stderr, "Null arena\n");
         return false;
     }
 
-    _Arena_->Snapshot = _Arena_->Current;
+    A->Snapshot = A->Current;
     return true;
 }
 
-bool ArenaReset(Arena* _Arena_)
+bool ArenaReset(Arena* A)
 {
-    if (!_Arena_ || !_Arena_->Start)
+    if (!A || !A->Start)
     {
         fprintf(stderr, "Null arena\n");
         return false;
     }
 
-    _Arena_->Current = _Arena_->Start;
+    A->Current = A->Start;
     return true;
 }
 
-bool ArenaResetToSnapshot(Arena* _Arena_)
+bool ArenaResetToSnapshot(Arena* A)
 {
-    if (!_Arena_ || !_Arena_->Start)
+    if (!A || !A->Start)
     {
         fprintf(stderr, "Null arena\n");
         return false;
     }
 
-    _Arena_->Current = _Arena_->Snapshot;
+    A->Current = A->Snapshot;
     return true;
 }
 
-bool ArenaFree(Arena* _Arena_)
+bool ArenaFree(Arena* A)
 {
-    if (!_Arena_ || !_Arena_->Start)
+    if (!A || !A->Start)
     {
         fprintf(stderr, "Null arena\n");
         return false;
     }
 
-    free(_Arena_->Start);
-    _Arena_->Start = NULL;
-    _Arena_->Current = NULL;
-    _Arena_->Snapshot = NULL;
-    _Arena_->Size = 0;
+    free(A->Start);
+    A->Start = NULL;
+    A->Current = NULL;
+    A->Snapshot = NULL;
+    A->Size = 0;
     return true;
 }
