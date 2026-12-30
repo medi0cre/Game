@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <Component.h>
+#include <Enemy.h>
 
 typedef struct {
     Spatial* Spatials;
@@ -12,6 +13,7 @@ typedef struct {
     uint16_t* Textures;
     Animation* Animations;
     Health* Healths;
+    AI* AIs;
     Jump* Jumps;
     bool* Actives;
 

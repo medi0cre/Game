@@ -44,8 +44,9 @@ void GameUpdate(void)
         SwitchCharacter();
     }
 
+    S_AI(LastEnemy);
     S_Gravity(LastGravity);
-    S_MovementX();
+    S_MovementX(LastEnemy);
     S_CollisionX(LastTile, LastEnemy);
     S_MovementY(LastEnemy);
     S_CollisionY(LastTile, LastEnemy);
@@ -60,7 +61,7 @@ void GameUpdate(void)
         W->Animations[PID].FramesPassed = 0;
     }
 
-    S_Animation();
+    S_Animation(LastEnemy);
 
     CurrentGame.GameFrame++;
 }
@@ -342,6 +343,13 @@ void LoadLevel(const char* File)
                     .CanJump = true
                 };
 
+                W->AIs[Enemy] = (AI) {
+                    .Type = YellowNinja,
+                    .State = EnemyStateIdle,
+                    .Speed = 3.0f,
+                    .AggroRange = 300
+                };
+
                 break;
             }
             default:
@@ -383,6 +391,7 @@ void GameInit(void)
     W->CollisionBoxes = ArenaAlloc(&CurrentGame.GameArena, MaxEntityCount * sizeof(CollisionBox), _Alignof(CollisionBox));
     W->Healths = ArenaAlloc(&CurrentGame.GameArena, MaxEntityCount * sizeof(Health), _Alignof(Health));
     W->Jumps = ArenaAlloc(&CurrentGame.GameArena, MaxEntityCount * sizeof(Jump), _Alignof(Jump));
+    W->AIs = ArenaAlloc(&CurrentGame.GameArena, MaxEntityCount * sizeof(AI), _Alignof(AI));
 
     W->TempGravityArray = ArenaAlloc(&CurrentGame.GameArena, MaxEntityCount * sizeof(uint16_t), _Alignof(uint16_t));
     W->TempTextureArray = ArenaAlloc(&CurrentGame.GameArena, MaxEntityCount * sizeof(uint16_t), _Alignof(uint16_t));
@@ -395,6 +404,7 @@ void GameInit(void)
         && W->Gravities && W->Textures
         && W->Animations && W->CollisionBoxes
         && W->Healths && W->Jumps
+        && W->AIs
 
         && W->TempGravityArray && W->TempTextureArray
         && W->TempAnimationArray && W->TempTileArray

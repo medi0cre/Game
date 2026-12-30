@@ -4,6 +4,30 @@
 #include <Component.h>
 #include <math.h>
 
+void S_AI(uint16_t LastEnemy)
+{
+    World* W = &CurrentGame.GameWorld;
+    Enforce(LastEnemy <= MaxEntityCount,
+        "Invalid arguments inside S_AI()");
+
+    for (uint16_t i = 0; i < LastEnemy; i++)
+    {
+        uint16_t ID = W->TempEnemyArray[i];
+        Enforce(ID < MaxEntityCount,
+            "Invalid enemy ID inside S_AI()");
+
+        switch (W->AIs[ID].Type)
+        {
+        case YellowNinja: { YellowNinjaAI(ID); break; }
+        default:
+        {
+            Enforce(false, "Unknown enemy type detected. Fatal error");
+            break;
+        }
+        }
+    }
+}
+
 void S_Gravity(uint16_t LastGravity)
 {
     Enforce(LastGravity < MaxEntityCount,
@@ -33,9 +57,27 @@ void S_Gravity(uint16_t LastGravity)
     }
 }
 
-void S_Animation(void)
+void S_Animation(uint16_t LastEnemy)
 {
     World* W = &CurrentGame.GameWorld;
+    Enforce(LastEnemy < MaxEntityCount, "Invalid enemy in S_Animation");
+
+    for (uint16_t i = 0; i < LastEnemy; i++)
+    {
+        uint16_t ID = W->TempEnemyArray[i];
+        Enforce(LastEnemy < MaxEntityCount, "Invalid enemy in S_Animation");
+
+        switch (W->AIs[ID].Type)
+        {
+        case YellowNinja: { YellowNinjaAnimation(ID); break; }
+        default:
+        {
+            Enforce(false, "Unknown enemy animation");
+            break;
+        }
+        }
+    }
+
     uint16_t PID = CurrentGame.GamePlayer.ID;
     uint16_t Character = CurrentGame.GamePlayer.Character;
 
@@ -129,16 +171,29 @@ void S_Animation(void)
     }
 }
 
-void S_MovementX(void)
+void S_MovementX(uint16_t LastEnemy)
 {
+    World* W = &CurrentGame.GameWorld;
+    Enforce(LastEnemy < MaxEntityCount, "Invalid enemy in S_MovementX");
+
+    for (uint16_t i = 0; i < LastEnemy; i++)
+    {
+        uint16_t ID = W->TempEnemyArray[i];
+        Enforce(ID < MaxEntityCount, "Invalid enemy in S_MovementX");
+
+        float MagnitudeX = W->Movements[ID].Magnitude.x;
+        float DirectionX = W->Movements[ID].Direction.x;
+
+        W->Movements[ID].PreviousPosition.x = W->Spatials[ID].Position.x;
+        W->Spatials[ID].Position.x += MagnitudeX * DirectionX;
+    }
+
     uint16_t* State = &CurrentGame.GamePlayer.State;
     if (*State == PlayerStateAttacking || *State == PlayerStateParrying) { return; }
 
-    // For now, only player entity has horizontal movement
     uint16_t PID = CurrentGame.GamePlayer.ID;
     Input UserInput = CurrentGame.GamePlayer.UserInput;
 
-    World* W = &CurrentGame.GameWorld;
 
     Enforce(PID < MaxEntityCount, "Invalid Player ID");
 
@@ -175,11 +230,59 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         && LastTile < MaxEntityCount,
         "S_CollisionX: Invalid entity ID");
 
+    World* W = &CurrentGame.GameWorld;
+
+    for (uint16_t i = 0; i < LastEnemy; i++)
+    {
+        for (uint16_t j = 0; j < LastTile; j++)
+        {
+            uint16_t EID = W->TempEnemyArray[i];
+            uint16_t TID = W->TempTileArray[j];
+            Enforce(EID < MaxEntityCount && TID < MaxEntityCount,
+                "Invalid enemy in S_CollisionX");
+
+            Rectangle EnemyBox = {
+                .x = W->Spatials[EID].Position.x,
+                .y = W->Spatials[EID].Position.y,
+                .width = W->CollisionBoxes[EID].Width,
+                .height = W->CollisionBoxes[EID].Height
+            };
+
+            Rectangle TileBox = {
+                .x = W->Spatials[TID].Position.x,
+                .y = W->Spatials[TID].Position.y,
+                .width = W->CollisionBoxes[TID].Width,
+                .height = W->CollisionBoxes[TID].Height
+            };
+
+            Rectangle Overlap = GetCollisionRec(EnemyBox, TileBox);
+            if (Overlap.width == 0.0f || Overlap.height == 0.0f) { continue; }
+
+            float* PositionX = &W->Spatials[EID].Position.x;
+            float* PPositionX = &W->Movements[EID].PreviousPosition.x;
+
+            // Enemy hits tile from the right
+            if (*PositionX < W->Movements[EID].PreviousPosition.x)
+            {
+                *PositionX += Overlap.width;
+                *PPositionX = *PositionX;
+                W->Movements[EID].Magnitude.x = 0.0f;
+            }
+
+            // Enemy hits tile from the left
+            else if (*PositionX > W->Movements[EID].PreviousPosition.x)
+            {
+                *PositionX -= Overlap.width;
+                *PPositionX = *PositionX;
+                W->Movements[EID].Magnitude.x = 0.0f;
+            }
+        }
+    }
+
     uint16_t* State = &CurrentGame.GamePlayer.State;
     if (*State == PlayerStateAttacking || *State == PlayerStateParrying) { return; }
 
     uint16_t PID = CurrentGame.GamePlayer.ID;
-    World* W = &CurrentGame.GameWorld;
     float* PositionX = &W->Spatials[PID].Position.x;
     float* PPositionX = &W->Movements[PID].PreviousPosition.x;
 
@@ -246,21 +349,9 @@ void S_CollisionX(uint16_t LastTile, uint16_t LastEnemy)
         Rectangle Overlap = GetCollisionRec(PlayerBox, EnemyBox);
         if (Overlap.width == 0.0f || Overlap.height == 0.0f) { continue; }
 
-        // Player hits enemy from the right
-        if (*PositionX < W->Movements[PID].PreviousPosition.x)
-        {
-            *PositionX += Overlap.width;
-            *PPositionX = *PositionX;
-            W->Movements[PID].Magnitude.x = 0.0f;
-        }
-
-        // Player hits enemy from the left
-        else if (*PositionX > W->Movements[PID].PreviousPosition.x)
-        {
-            *PositionX -= Overlap.width;
-            *PPositionX = *PositionX;
-            W->Movements[PID].Magnitude.x = 0.0f;
-        }
+        Enforce(false,
+            "Enemy collision is 100x more complicated\n"
+            "than people think so this is unimplemented for now\n");
     }
 }
 

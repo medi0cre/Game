@@ -12,6 +12,7 @@ add_executable(Game
     src/Assets.c
     src/System.c
     src/Entity.c
+    src/Enemy.c
     src/Utils.c
     src/LevelEditor.c
 )

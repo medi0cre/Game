@@ -100,7 +100,7 @@ void LoadAssets(void)
     LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/death.png", YellowNinjaDeath, 8);
     LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/hit.png", YellowNinjaHit, 8);
     LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/idle.png", YellowNinjaIdle, 8);
-    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/walk.png", YellowNinjaWalk, 8);
+    LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/walk.png", YellowNinjaWalk, 6);
     LoadAnimationMetadata(AssetPath "animations/enemies/yellow_ninja/whitehit.png", YellowNinjaWhiteHit, 8);
 
     // Load Textures
